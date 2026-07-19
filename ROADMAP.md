@@ -26,7 +26,7 @@ One commit per phase; each phase is checked off in the commit that completes it.
   (structured outputs, adaptive thinking, default `claude-opus-4-8`), returning
   per-criterion scores, verdict, reasoning, and judge token usage. Injectable
   client for offline tests.
-- [ ] **Phase 5 — Eval runner + CLI.** Runs an agent callable over a dataset,
+- [x] **Phase 5 — Eval runner + CLI.** Runs an agent callable over a dataset,
   one trace per task, applies checks + judge, persists `eval_runs` /
   `task_results` with denormalized cost/latency/tokens. `python -m evalharness
   run ...` CLI. End-to-end offline tests.
