@@ -22,6 +22,7 @@ import os
 import sys
 from pathlib import Path
 
+from .evals.compare import compare_runs, render_markdown
 from .evals.dataset import load_dataset
 from .evals.judge import LLMJudge
 from .evals.runner import EvalRunner
@@ -132,6 +133,22 @@ def cmd_show(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_compare(args: argparse.Namespace) -> int:
+    store = TraceStore(args.db)
+    try:
+        comparison = compare_runs(store, args.run_a, args.run_b)
+    except ValueError as e:
+        print(str(e), file=sys.stderr)
+        return 1
+    markdown = render_markdown(comparison)
+    if args.out:
+        Path(args.out).write_text(markdown)
+        print(f"wrote {args.out}")
+    else:
+        print(markdown)
+    return 1 if comparison["regressions"] else 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="evalharness")
     parser.add_argument("--db", default=str(default_db_path()),
@@ -157,6 +174,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_show = sub.add_parser("show", help="show one run's results")
     p_show.add_argument("run_id")
     p_show.set_defaults(func=cmd_show)
+
+    p_cmp = sub.add_parser("compare",
+                           help="compare two runs (baseline, candidate)")
+    p_cmp.add_argument("run_a")
+    p_cmp.add_argument("run_b")
+    p_cmp.add_argument("--out", default=None,
+                       help="write the markdown report to a file")
+    p_cmp.set_defaults(func=cmd_compare)
 
     return parser
 

@@ -30,7 +30,7 @@ One commit per phase; each phase is checked off in the commit that completes it.
   one trace per task, applies checks + judge, persists `eval_runs` /
   `task_results` with denormalized cost/latency/tokens. `python -m evalharness
   run ...` CLI. End-to-end offline tests.
-- [ ] **Phase 6 — Regression comparison.** Compare two eval runs: pass-rate
+- [x] **Phase 6 — Regression comparison.** Compare two eval runs: pass-rate
   delta, per-task regressions/fixes, cost and latency deltas, markdown report.
   `python -m evalharness compare RUN_A RUN_B`. Tests.
 - [ ] **Phase 7 — deep_research_agent integration.** Adapter that builds the
