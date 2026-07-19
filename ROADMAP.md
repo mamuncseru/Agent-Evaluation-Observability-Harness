@@ -18,7 +18,7 @@ One commit per phase; each phase is checked off in the commit that completes it.
   `instrument_anthropic()` wrapping `messages.create` (model, tokens, cache
   tokens, latency, cost via a pricing table), `instrument_method()` for tool
   calls. Tests with scripted clients — no network.
-- [ ] **Phase 3 — Datasets + programmatic checks.** JSONL task dataset format
+- [x] **Phase 3 — Datasets + programmatic checks.** JSONL task dataset format
   (id, prompt, checks, rubric), check registry (`contains_all`, `contains_any`,
   `not_contains`, `regex`, `min_words`, `max_words`, `min_citations`,
   `has_heading`, `json_valid`). Tests per check.
