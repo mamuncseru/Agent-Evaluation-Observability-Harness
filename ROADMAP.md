@@ -22,7 +22,7 @@ One commit per phase; each phase is checked off in the commit that completes it.
   (id, prompt, checks, rubric), check registry (`contains_all`, `contains_any`,
   `not_contains`, `regex`, `min_words`, `max_words`, `min_citations`,
   `has_heading`, `json_valid`). Tests per check.
-- [ ] **Phase 4 — LLM judge.** Rubric-based judge on the Anthropic SDK
+- [x] **Phase 4 — LLM judge.** Rubric-based judge on the Anthropic SDK
   (structured outputs, adaptive thinking, default `claude-opus-4-8`), returning
   per-criterion scores, verdict, reasoning, and judge token usage. Injectable
   client for offline tests.
