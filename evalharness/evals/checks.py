@@ -61,8 +61,10 @@ def _max_words(output: str, spec: dict) -> tuple[bool, str]:
 
 
 def _min_citations(output: str, spec: dict) -> tuple[bool, str]:
-    """Distinct numeric citation markers like [1], [2] in the text."""
-    cites = set(re.findall(r"\[(\d+)\]", output))
+    """Distinct numeric citation markers in the text — bare ``[1]`` or the
+    linked form ``[\\[1\\]](url)`` that citation post-processors emit."""
+    normalized = output.replace("\\[", "[").replace("\\]", "]")
+    cites = set(re.findall(r"\[(\d+)\]", normalized))
     return (len(cites) >= spec["n"],
             f"{len(cites)} distinct citations (need >= {spec['n']})")
 

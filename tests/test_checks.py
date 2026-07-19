@@ -59,6 +59,14 @@ def test_min_citations_counts_distinct_markers():
     assert "2 distinct" in r.detail
 
 
+def test_min_citations_linked_form():
+    # the deep_research_agent reporter emits [\[1\]](url) linked markers
+    linked = ("Claim one [\\[1\\]](https://e.org/a). "
+              "Claim two [\\[2\\]](https://e.org/b).")
+    assert one(linked, {"type": "min_citations", "n": 2}).passed
+    assert not one(linked, {"type": "min_citations", "n": 3}).passed
+
+
 def test_has_heading():
     assert one(REPORT, {"type": "has_heading"}).passed
     assert one(REPORT, {"type": "has_heading", "level": 2}).passed
