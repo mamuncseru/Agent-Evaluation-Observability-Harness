@@ -13,7 +13,7 @@ One commit per phase; each phase is checked off in the commit that completes it.
 - [x] **Phase 1 — Scaffold + trace store.** Project layout, venv, requirements,
   SQLite schema (`traces`, `spans`, `eval_runs`, `task_results`) with a
   `TraceStore` API for writes and queries. Tests for CRUD and querying.
-- [ ] **Phase 2 — Tracing core.** `Tracer` with ambient (contextvars) trace and
+- [x] **Phase 2 — Tracing core.** `Tracer` with ambient (contextvars) trace and
   span nesting, `@traced` decorator and `span()` context manager,
   `instrument_anthropic()` wrapping `messages.create` (model, tokens, cache
   tokens, latency, cost via a pricing table), `instrument_method()` for tool
