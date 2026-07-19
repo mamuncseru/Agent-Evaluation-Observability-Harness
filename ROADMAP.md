@@ -38,7 +38,7 @@ One commit per phase; each phase is checked off in the commit that completes it.
   Tavily/Firecrawl tools (no changes to project #2), a research task dataset,
   and an offline scripted demo (`examples/offline_demo.py`) producing a real
   eval run in SQLite without API keys. Live mode uses env API keys when set.
-- [ ] **Phase 8 — Streamlit dashboard.** Trace explorer (span tree with
+- [x] **Phase 8 — Streamlit dashboard.** Trace explorer (span tree with
   latency/tokens/cost, expandable inputs/outputs), cost breakdown (by model,
   by span kind, per trace), eval pass-rate trends across runs, run comparison
   view. `streamlit.testing.AppTest` tests. Final README.
