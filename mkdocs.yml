@@ -1,0 +1,96 @@
+site_name: Evaluation and Observability Harness
+site_description: >-
+  Local-first tracing, programmatic checks, rubric-based LLM judging,
+  CI-ready regression comparison, and a Streamlit dashboard for agentic AI.
+site_url: https://mamuncseru.github.io/Agent-Evaluation-Observability-Harness/
+repo_url: https://github.com/mamuncseru/Agent-Evaluation-Observability-Harness
+repo_name: mamuncseru/Agent-Evaluation-Observability-Harness
+edit_uri: ""
+copyright: Research project
+
+theme:
+  name: material
+  custom_dir: overrides
+  palette:
+    - scheme: default
+      primary: green
+      accent: light green
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: green
+      accent: light green
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  icon:
+    repo: fontawesome/brands/github
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - tables
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.arithmatex:
+      generic: true
+  - toc:
+      permalink: true
+
+plugins:
+  - search
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/mamuncseru/Agent-Evaluation-Observability-Harness
+  generator: false
+
+nav:
+  - Home: index.md
+  - Getting Started: getting-started.md
+  - End-to-End Guide: end-to-end.md
+  - Tutorials:
+      - Overview: tutorials/index.md
+      - "01 · Tracing LLM and tool calls": tutorials/tracing.md
+      - "02 · Datasets, checks, and the LLM judge": tutorials/eval-scoring.md
+      - "03 · Running evals and catching regressions": tutorials/regression-testing.md
+      - "04 · Exploring traces in the dashboard": tutorials/dashboard.md
+  - Concepts: concepts.md
+  - Guides:
+      - Instrumenting your own agent: guides/custom-agent.md
+      - Deep Research Agent integration: guides/deep-research.md
+      - Model pricing and cost accounting: guides/pricing.md
+  - Results: results.md
+  - Roadmap: roadmap.md
+  - Source ↗: https://github.com/mamuncseru/Agent-Evaluation-Observability-Harness

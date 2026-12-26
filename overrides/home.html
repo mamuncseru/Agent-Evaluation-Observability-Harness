@@ -1,0 +1,242 @@
+{% extends "main.html" %}
+
+{% block content %}
+<style>
+  /* Landing page only: let the sections run edge to edge. */
+  .md-content__inner { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
+  .md-content__inner::before { display: none; }
+  .md-main__inner.md-grid { margin-top: 0 !important; max-width: 100% !important; }
+  .md-content { max-width: 100% !important; }
+</style>
+
+{# ══════════════════════════════════════════════════════════════
+   HERO
+══════════════════════════════════════════════════════════════ #}
+<section class="ag-hero">
+  <div class="ag-hero__inner">
+    <div>
+      <span class="ag-badge">Agentic AI harness</span>
+      <span class="ag-badge">Local-first SQLite</span>
+      <h1>Trace every call,<br><em>gate every regression.</em></h1>
+      <p class="ag-hero__sub">
+        A self-contained evaluation and observability harness for agentic AI.
+        Wrap any Anthropic client or tool from the outside, store nested spans
+        with token and cost accounting in SQLite, score runs with programmatic
+        checks plus a rubric-based LLM judge, and catch regressions from the
+        CLI or Streamlit dashboard.
+      </p>
+      <div class="ag-hero__actions">
+        <a href="getting-started/" class="ag-btn ag-btn--primary">Get started →</a>
+        <a href="results/" class="ag-btn ag-btn--outline">See the offline run</a>
+      </div>
+    </div>
+    <div class="ag-hero__code">
+      <div class="ag-window">
+        <div class="ag-window__bar">
+          <span class="ag-window__dot"></span><span class="ag-window__dot"></span><span class="ag-window__dot"></span>
+          <span class="ag-window__title">python examples/offline_demo.py · 6 research tasks</span>
+        </div>
+<pre><span class="cm"># Eval comparison: baseline → degraded</span>
+<span class="kw">metric        baseline       candidate      delta</span>
+<span class="hl">pass rate     <span class="ok">100% (6/6)</span>     <span class="bad">0% (0/6)</span>       -100%</span>agent cost    $0.6120        $0.6120        $+0.0000
+avg latency   3ms            3ms            -0ms
+
+<span class="kw">## Regressions (6)</span>
+<span class="lo">- agent-evals        failed checks: min_citations; judge: fail</span>- context-caching    failed checks: min_citations; judge: fail
+- open-weight-llms   failed checks: min_citations; judge: fail
+
+<span class="cm"># exits non-zero on regressions for CI gating</span>
+<span class="bad">Verdict: REGRESSION</span></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ══════════════════════════════════════════════════════════════
+   THE QUESTION
+══════════════════════════════════════════════════════════════ #}
+<section class="ag-section">
+  <div class="ag-section__inner">
+    <div class="ag-section__label">The problem</div>
+    <h2>How do you know an agent change helped without breaking something else?</h2>
+    <div class="ag-question">
+      Multi-step agents make dozens of LLM and tool calls per task. Without
+      full-fidelity traces, deterministic structural checks, and side-by-side
+      run comparison, prompt or tool edits silently degrade quality or blow up
+      token spend.
+    </div>
+    <p class="ag-section__desc">
+      This harness treats observability and evaluation as one local-first loop.
+      Every task execution opens a trace in SQLite via Python
+      <code>contextvars</code>, so wrapped clients and tools record nested
+      spans automatically without modifying agent source code. The same database
+      feeds the CLI regression gate and the four-view Streamlit dashboard.
+    </p>
+  </div>
+</section>
+
+{# ══════════════════════════════════════════════════════════════
+   DESIGN PRINCIPLES
+══════════════════════════════════════════════════════════════ #}
+<section class="ag-section ag-section--alt">
+  <div class="ag-section__inner">
+    <div class="ag-section__label">Design principles</div>
+    <h2>Four pieces, one SQLite database</h2>
+    <p class="ag-section__desc">
+      Everything the harness records lives in a single WAL-mode SQLite file
+      (<code>harness.db</code> by default) with zero external services required.
+    </p>
+    <div class="ag-grid">
+      <div class="ag-card">
+        <div class="ag-card__icon">🔍</div>
+        <h3>Outside-in tracing</h3>
+        <p><code>instrument_anthropic()</code> and <code>instrument_method()</code>
+          wrap clients and tools from the outside. Active trace and parent span
+          context flow through <code>contextvars</code> with zero agent edits.</p>
+      </div>
+      <div class="ag-card">
+        <div class="ag-card__icon">✅</div>
+        <h3>Checks + LLM judge</h3>
+        <p>Nine deterministic checks catch structural failures cheaply before
+          the structured-output rubric judge (<code>claude-opus-4-8</code>)
+          scores correctness, grounding, and completeness.</p>
+      </div>
+      <div class="ag-card">
+        <div class="ag-card__icon">🚦</div>
+        <h3>CI regression gate</h3>
+        <p><code>evalharness compare RUN_A RUN_B</code> classifies every task
+          as pass, fail, fixed, or regression, computes cost and latency deltas,
+          and exits non-zero whenever any task regresses.</p>
+      </div>
+      <div class="ag-card">
+        <div class="ag-card__icon">📊</div>
+        <h3>Local dashboard</h3>
+        <p>A Streamlit app with four views—Traces, Costs, Evals, and
+          Compare—reads the same SQLite file to render indented span trees,
+          model/agent spend, and pass-rate trends.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ══════════════════════════════════════════════════════════════
+   WHAT IS BUILT
+══════════════════════════════════════════════════════════════ #}
+<section class="ag-section">
+  <div class="ag-section__inner">
+    <div class="ag-section__label">By the numbers</div>
+    <h2>Verified offline, ready for live agents</h2>
+    <p class="ag-section__desc">
+      All 8 roadmap phases are complete. The offline demo runs the real
+      <code>deep_research_agent</code> pipeline over 6 research tasks with
+      scripted transports. See the <a href="results/">results page</a> for full
+      per-task output.
+    </p>
+    <div class="ag-grid">
+      <div class="ag-card">
+        <div class="ag-stat">96 <small>tests</small></div>
+        <h3>100% offline test suite</h3>
+        <p>Covers SQLite storage, ambient tracing, pricing, 9 check types,
+          structured LLM judge, runner, CLI, regression comparison,
+          <code>deep_research_agent</code> integration, and Streamlit views.</p>
+      </div>
+      <div class="ag-card">
+        <div class="ag-stat">11 <small>spans/task</small></div>
+        <h3>Full-fidelity research trace</h3>
+        <p>Each scripted <code>deep_research_agent</code> task records 7 LLM
+          decision calls (8,400 input tokens, 2,400 output tokens) and 4 tool
+          calls (2 Tavily searches + 2 Firecrawl fetches).</p>
+      </div>
+      <div class="ag-card">
+        <div class="ag-stat">100% <small>→ 0%</small></div>
+        <h3>Regression detection</h3>
+        <p>Stripping citations from the candidate run drops pass rate from 6/6
+          (score 0.94) to 0/6 (score 0.62) at identical $0.6120 spend, flagging
+          all 6 tasks as regressions.</p>
+      </div>
+      <div class="ag-card">
+        <div class="ag-stat">11 <small>models</small></div>
+        <h3>Cache-aware cost table</h3>
+        <p><code>pricing.py</code> resolves 11 Anthropic model aliases with
+          prefix/date matching, billing cache reads at 0.1x and cache writes at
+          1.25x input price.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ══════════════════════════════════════════════════════════════
+   TUTORIALS
+══════════════════════════════════════════════════════════════ #}
+<section class="ag-section ag-section--alt">
+  <div class="ag-section__inner">
+    <div class="ag-section__label">Learn by doing</div>
+    <h2>Tutorials</h2>
+    <p class="ag-section__desc">Every tutorial runs locally with no API keys required.</p>
+    <div class="ag-grid">
+      <a href="tutorials/tracing/" class="ag-tut">
+        <div class="ag-tut__head"><div class="ag-tut__num">Tutorial 01</div><h3>Tracing LLM and tool calls</h3></div>
+        <div class="ag-tut__body">
+          <p>Wrap an Anthropic-compatible client and a tool with
+            <code>instrument_anthropic</code> and <code>instrument_method</code>,
+            nest custom steps, and inspect span trees and costs in SQLite.</p>
+          <div class="ag-tags"><span class="ag-tag">Tracing</span><span class="ag-tag">Offline</span><span class="ag-tag">10 min</span></div>
+          <span class="ag-tut__link">Read tutorial →</span>
+        </div>
+      </a>
+      <a href="tutorials/eval-scoring/" class="ag-tut">
+        <div class="ag-tut__head"><div class="ag-tut__num">Tutorial 02</div><h3>Datasets, checks, and the LLM judge</h3></div>
+        <div class="ag-tut__body">
+          <p>Write a JSONL task dataset, combine programmatic checks with a
+            rubric-based structured judge, and understand blended pass/score
+            semantics.</p>
+          <div class="ag-tags"><span class="ag-tag">Evaluation</span><span class="ag-tag">Offline</span><span class="ag-tag">15 min</span></div>
+          <span class="ag-tut__link">Read tutorial →</span>
+        </div>
+      </a>
+      <a href="tutorials/regression-testing/" class="ag-tut">
+        <div class="ag-tut__head"><div class="ag-tut__num">Tutorial 03</div><h3>Running evals and catching regressions</h3></div>
+        <div class="ag-tut__body">
+          <p>Execute baseline and candidate runs through <code>EvalRunner</code>
+            and the CLI, generate markdown comparison reports, and gate CI on
+            non-zero exit codes.</p>
+          <div class="ag-tags"><span class="ag-tag">CLI</span><span class="ag-tag">CI gating</span><span class="ag-tag">15 min</span></div>
+          <span class="ag-tut__link">Read tutorial →</span>
+        </div>
+      </a>
+      <a href="tutorials/dashboard/" class="ag-tut">
+        <div class="ag-tut__head"><div class="ag-tut__num">Tutorial 04</div><h3>Exploring traces in the dashboard</h3></div>
+        <div class="ag-tut__body">
+          <p>Populate <code>demo.db</code> with the offline demo and walk
+            through all four Streamlit views: Traces, Costs, Evals, and
+            Compare.</p>
+          <div class="ag-tags"><span class="ag-tag">Streamlit</span><span class="ag-tag">Observability</span><span class="ag-tag">10 min</span></div>
+          <span class="ag-tut__link">Read tutorial →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+{# ══════════════════════════════════════════════════════════════
+   QUICK START
+══════════════════════════════════════════════════════════════ #}
+<section class="ag-section">
+  <div class="ag-section__inner">
+    <div class="ag-section__label">Quick start</div>
+    <h2>From clone to regression report in two minutes</h2>
+    <p class="ag-section__desc">The test suite, offline demo, CLI, and Streamlit dashboard all run without API keys.</p>
+    <div class="ag-steps">
+      <div class="ag-step"><div class="ag-step__num">01</div><h4>Clone</h4>
+        <p><code>git clone https://github.com/mamuncseru/Agent-Evaluation-Observability-Harness</code></p></div>
+      <div class="ag-step"><div class="ag-step__num">02</div><h4>Install</h4>
+        <p><code>python3.11 -m venv .venv &amp;&amp; .venv/bin/pip install -r requirements.txt</code></p></div>
+      <div class="ag-step"><div class="ag-step__num">03</div><h4>Verify</h4>
+        <p><code>.venv/bin/python -m pytest</code> — 96 offline tests</p></div>
+      <div class="ag-step"><div class="ag-step__num">04</div><h4>Run the demo</h4>
+        <p><code>.venv/bin/python examples/offline_demo.py</code> — populates <code>demo.db</code> and prints the diff</p></div>
+    </div>
+    <a href="getting-started/" class="ag-btn ag-btn--primary">Read the full guide →</a>
+  </div>
+</section>
+{% endblock %}
